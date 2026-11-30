@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Access Announcement Maker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="announcement.css">
+<script src="editor.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Early Access Announcement Maker</h1>
+  <nav aria-label="Project">
+    <button id="reset">New</button><button id="open">Open project</button><button id="save">Save project</button>
+    <button id="png" class="primary">Export PNG</button>
+  </nav>
+</header>
+<main>
+  <section class="workspace" aria-labelledby="preview-heading">
+    <div class="toolbar"><h2 id="preview-heading">Live preview</h2><output id="dimensions"></output></div>
+    <div id="viewport"><div id="stage"></div></div>
+    <p id="status" role="status"></p>
+  </section>
+  <aside aria-labelledby="editor-heading">
+    <h2 id="editor-heading">Header</h2>
+    <form id="editor">
+      <label>Project name<input name="project" maxlength="100"></label>
+      <label>Title<input name="title" maxlength="120"></label>
+      <label>Subtitle<textarea name="subtitle" rows="2" maxlength="400"></textarea></label>
+      <div class="fields">
+        <label>Note label<input name="noteLabel" maxlength="40"></label>
+        <label>Link text<input name="link" maxlength="60"></label>
+      </div>
+      <label>Note<textarea name="note" rows="3" maxlength="600"></textarea></label>
+      <label>Developer label<input name="heading" maxlength="120"></label>
+      <div class="fields">
+        <label>Box width (px)<input name="width" type="number" min="320" max="1920" required></label>
+        <label>Page margin (px)<input name="margin" type="number" min="0" max="64" required></label>
+        <label>Export scale<select name="scale"><option value="1">1×</option><option value="2">2×</option></select></label>
+      </div>
+    </form>
+    <h2>Questions and answers</h2>
+    <p class="hint">Answers get Steam’s curly quotes automatically. Line breaks are kept. Wrap text in <code>**double asterisks**</code> for Steam’s bold emphasis.</p>
+    <div id="questions"></div>
+    <button id="add" type="button">Add question</button>
+  </aside>
+</main>
+<input id="project-file" type="file" accept=".json,application/json" hidden>
+<template id="question-template">
+  <fieldset>
+    <label>Question<input data-field="question" maxlength="240"></label>
+    <label>Answer<textarea data-field="answer" rows="4" maxlength="1800"></textarea></label>
+    <div class="row">
+      <button data-action="up" type="button">Move up</button>
+      <button data-action="down" type="button">Move down</button>
+      <button data-action="remove" type="button">Remove</button>
+    </div>
+  </fieldset>
+</template>
+</body>
+</html>

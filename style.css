@@ -1,0 +1,33 @@
+:root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #151c28; color: #edf3fb; accent-color: #a8d9f4; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, nav, .row, .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+header { justify-content: space-between; padding: 1rem clamp(1rem, 3vw, 2rem); border-bottom: 1px solid #354559; }
+h1 { font-size: clamp(1.25rem, 3vw, 1.7rem); margin: 0; }
+h2 { margin: 0; font-size: 1rem; }
+main { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,375px); max-width: 1440px; margin: auto; }
+.workspace, aside { min-width: 0; padding: clamp(1rem, 2.8vw, 2rem); }
+aside { background: #1c2736; border-left: 1px solid #354559; }
+aside h2 { margin-bottom: .85rem; }
+aside h2:not(:first-child) { margin-top: 1.25rem; }
+.toolbar { justify-content: space-between; margin-bottom: .85rem; }
+output, #status { font-size: .875rem; color: #b5c8da; }
+#status:empty { display: none; }
+#viewport { max-height: calc(100vh - 145px); overflow: auto; }
+
+button, input, select, textarea { font: inherit; color: inherit; background: #243447; border: 1px solid #496079; border-radius: 6px; }
+button { padding: .32rem .62rem; font-size: .875rem; cursor: pointer; }
+button:hover:enabled { background: #354c67; }
+button:disabled { opacity: .45; cursor: default; }
+.primary { color: #112538; background: #a8d9f4; border-color: #a8d9f4; font-weight: 700; }
+.primary:hover:enabled { background: #d2edff; }
+:focus-visible { outline: 2px solid #a8d9f4; outline-offset: 2px; }
+label { display: grid; gap: .25rem; font-size: .875rem; color: #d3dfeb; margin-bottom: .7rem; }
+input, select, textarea { width: 100%; padding: .38rem .5rem; min-width: 0; }
+textarea { resize: vertical; }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+fieldset { min-width: 0; margin: 0 0 .65rem; padding: .75rem; border: 1px solid #354559; border-radius: 8px; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0,1fr); } aside { border: 0; } #viewport { max-height: 55vh; } }
+.hint { font-size: .8rem; color: #b5c8da; margin: -.4rem 0 .8rem; }
+code { font-size: .9em; }
+#stage { width: max-content; margin: auto; }
