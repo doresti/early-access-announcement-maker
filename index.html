@@ -39,6 +39,19 @@
         <label>Page margin (px)<input name="margin" type="number" min="0" max="64" required></label>
         <label>Export scale<select name="scale"><option value="1">1×</option><option value="2">2×</option></select></label>
       </div>
+      <h2>Text size</h2>
+      <p class="hint">Font sizes in pixels. The box width stays as set, and the height grows to fit.</p>
+      <div class="row presets"><button type="button" data-preset="steam">Steam sizes</button><button type="button" data-preset="large">Large sizes</button></div>
+      <div class="fields">
+        <label>Project name<input name="projectSize" type="number" min="8" max="120" required></label>
+        <label>Title<input name="titleSize" type="number" min="8" max="120" required></label>
+        <label>Subtitle<input name="subtitleSize" type="number" min="8" max="120" required></label>
+        <label>Note and link<input name="noteSize" type="number" min="8" max="120" required></label>
+        <label>Developer label<input name="labelSize" type="number" min="8" max="120" required></label>
+        <label>Questions<input name="questionSize" type="number" min="8" max="120" required></label>
+        <label>Answers<input name="answerSize" type="number" min="8" max="120" required></label>
+        <label>Spacing (%)<input name="spacing" type="number" min="0" max="500" required></label>
+      </div>
     </form>
     <h2>Questions and answers</h2>
     <p class="hint">Answers get Steam’s curly quotes automatically. Line breaks are kept. Wrap text in <code>**double asterisks**</code> for Steam’s bold emphasis.</p>

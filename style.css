@@ -28,6 +28,7 @@ textarea { resize: vertical; }
 .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
 fieldset { min-width: 0; margin: 0 0 .65rem; padding: .75rem; border: 1px solid #354559; border-radius: 8px; }
 @media (max-width: 760px) { main { grid-template-columns: minmax(0,1fr); } aside { border: 0; } #viewport { max-height: 55vh; } }
+.presets { margin-bottom: .7rem; }
 .hint { font-size: .8rem; color: #b5c8da; margin: -.4rem 0 .8rem; }
 code { font-size: .9em; }
 #stage { width: max-content; margin: auto; }

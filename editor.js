@@ -7,6 +7,12 @@ const questionList = byId('questions');
 const draftKey = 'early-access-announcement-v3';
 const textLimits = { project: 100, title: 120, subtitle: 400, noteLabel: 40, note: 600, link: 60, heading: 120 };
 const maxQuestions = 12;
+const sizeKeys = ['projectSize', 'titleSize', 'subtitleSize', 'noteSize', 'labelSize', 'questionSize', 'answerSize'];
+const sizePresets = {
+  steam: { projectSize: 13, titleSize: 30, subtitleSize: 15, noteSize: 13, labelSize: 11, questionSize: 14, answerSize: 14, spacing: 100 },
+  large: { projectSize: 20, titleSize: 50, subtitleSize: 22, noteSize: 19, labelSize: 16, questionSize: 24, answerSize: 20, spacing: 250 }
+};
+const numberKeys = ['width', 'margin', 'scale', 'spacing', ...sizeKeys];
 const fontBase = 'https://store.akamai.steamstatic.com/public/shared/fonts/';
 const fontFiles = [
   ['MotivaSans-Light.ttf', '300', 'normal'],
@@ -24,6 +30,7 @@ function newProject() {
     version: 3, project: 'Project Name', title: 'Early Access Mod',
     subtitle: 'Play the mod while it’s in development.',
     noteLabel: 'Note:', note: 'This mod is not complete and may change further as development continues.', link: '',
+    ...sizePresets.steam,
     heading: 'What the developers have to say:', width: 860, margin: 10, scale: 1,
     questions: [
       { question: 'Why Early Access?', answer: 'We want to hear from players while there is still time to act on their feedback.' },
@@ -34,7 +41,10 @@ function newProject() {
 
 function validate(value) {
   if (value && value.version !== 3 && Array.isArray(value.questions)) value = { ...newProject(), ...value, version: 3 };
-  if (!value || value.version !== 3 || !Number.isInteger(value.width) || value.width < 320 || value.width > 1920 ||
+  if (value) value = { ...sizePresets.steam, ...value };
+  if (!value || value.version !== 3 ||
+      !sizeKeys.every(key => Number.isInteger(value[key]) && value[key] >= 8 && value[key] <= 120) ||
+      !Number.isInteger(value.spacing) || value.spacing < 0 || value.spacing > 500 || !Number.isInteger(value.width) || value.width < 320 || value.width > 1920 ||
       !Number.isInteger(value.margin) || value.margin < 0 || value.margin > 64 ||
       ![1, 2].includes(value.scale) || !Array.isArray(value.questions) || value.questions.length > maxQuestions ||
       !Object.entries(textLimits).every(([key, limit]) => typeof value[key] === 'string' && value[key].length <= limit) ||
@@ -65,6 +75,8 @@ function build() {
   const page = element('div', 'steam-page');
   page.style.setProperty('--margin', project.margin + 'px');
   page.style.setProperty('--width', project.width - 2 + 'px');
+  page.style.setProperty('--space', project.spacing / 100);
+  for (const key of sizeKeys) page.style.setProperty('--' + key.replace('Size', '-size'), project[key] + 'px');
   const box = page.appendChild(element('div', 'early_access_header'));
   const heading = box.appendChild(element('div', 'heading'));
   if (project.project.trim()) heading.append(element('p', 'project inset', project.project.trim()));
@@ -163,7 +175,9 @@ function showQuestions() {
 }
 
 function showProject() {
-  for (const field of editor.elements) field.value = project[field.name];
+  for (const field of editor.elements) {
+    if (field.name) field.value = project[field.name];
+  }
   showQuestions();
   update();
 }
@@ -172,7 +186,7 @@ editor.addEventListener('submit', event => event.preventDefault());
 editor.addEventListener('input', event => {
   const field = event.target;
   if (!field.validity.valid) return;
-  project[field.name] = ['width', 'margin', 'scale'].includes(field.name) ? Number(field.value) : field.value;
+  project[field.name] = numberKeys.includes(field.name) ? Number(field.value) : field.value;
   update();
 });
 editor.addEventListener('change', event => {
@@ -198,6 +212,12 @@ questionList.addEventListener('click', event => {
   showQuestions();
   (questionList.children[next]?.querySelector('input') ?? byId('add')).focus();
   update();
+});
+editor.addEventListener('click', event => {
+  const { preset } = event.target.dataset;
+  if (!preset) return;
+  Object.assign(project, sizePresets[preset]);
+  showProject();
 });
 byId('add').onclick = () => {
   project.questions.push({ question: '', answer: '' });
